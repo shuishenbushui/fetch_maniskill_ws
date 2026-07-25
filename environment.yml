@@ -1,0 +1,14 @@
+name: fetch_maniskill
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch
+      - mani-skill==3.0.1
+      - gymnasium
+      - numpy
+      - opencv-python
+      - pillow
+      - scipy

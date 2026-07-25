@@ -1,0 +1,23 @@
+# ROS topics for fetch_maniskill_ws SimRosBridge
+# Same names/semantics as arm_robot sim / robot_agent_ws (6-DOF wire protocol).
+
+subscribe:
+  arm_joint_angles: /robot/hardware_status/arm_joint_angles   # sensor_msgs/JointState (6 joints, degrees)
+  head:             /robot/hardware_status/head               # sensor_msgs/JointState [head_pan, head_tilt] deg
+  gripper:          /robot/hardware_status/gripper            # robot_drivers_msgs/GripperStatus (0=closed..1=open)
+  lift:             /robot/hardware_status/lift               # robot_drivers_msgs/LiftStatus
+  chassis_status:   /robot/hardware_status/chassis_status     # robot_drivers_msgs/ChassisStatus
+  chassis_connected: /robot/hardware_status/chassis_connected # std_msgs/Bool
+
+publish:
+  lift_command:        /robot/lift_command                    # std_msgs/Int32 (>=100 => hw_mm = data-100)
+  arm_joint_command:   /robot/arm_joint_command               # std_msgs/Float64MultiArray data=[j1..j6,speed,mode]
+  head_command:        /robot/head_command                    # std_msgs/Float64MultiArray data=[pan_deg, tilt_deg]
+  gripper_command:     /robot/gripper_command                 # std_msgs/Float64MultiArray data=[pos,...]
+  arm_stop_command:    /robot/arm_stop_command                # std_msgs/Empty
+  cmd_vel:             /cmd_vel                               # geometry_msgs/Twist (linear.x, angular.z)
+
+cameras:
+  # Hardware naming: camera_ee = end-effector (wrist); /camera/camera = head
+  - {name: head_rgb,  topic: /camera/camera/color/image_raw, display_name: "头部RGB"}
+  - {name: wrist_rgb, topic: /camera_ee/color/image_raw,     display_name: "手腕RGB"}

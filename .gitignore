@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+frames/
+*.mp4
+*.png
+.DS_Store
+.env
+*.log
